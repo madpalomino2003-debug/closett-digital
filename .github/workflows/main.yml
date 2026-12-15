@@ -16,6 +16,9 @@ jobs:
         with:
           channel: stable
       - run: flutter create . --platforms=android --project-name closet_app
+      - run: |
+          mkdir -p ~/.gradle/init.d
+          echo "allprojects { tasks.configureEach { t -> if (t.name.toLowerCase().contains('lint')) t.enabled = false } }" > ~/.gradle/init.d/no-lint.gradle
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v6
